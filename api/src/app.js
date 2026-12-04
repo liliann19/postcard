@@ -23,7 +23,7 @@ export function createApp({ store = createMemoryStore() } = {}) {
 	// One endpoint answering both is why a rolling update serves 502s for a few
 	// seconds -- a container is alive long before it can reach its database.
 
-	app.get('/health', (req, res) => res.json({ status: 'ok' }));
+	app.get('/health', (req, res) => res.json({ status: 'up' }));
 
 	app.get('/ready', async (req, res) => {
 		try {
